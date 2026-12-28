@@ -1,0 +1,97 @@
+{
+  "updatedAtWIB": "2026-12-28 21:04 WIB",
+  "totalSessions": 1,
+  "totalDays": 1,
+  "firstDateWIB": "2026-12-28",
+  "latestDateWIB": "2026-12-28",
+  "overallAvgTempC": 25.8,
+  "diurnalSwingC": null,
+  "dominantGroup": "berawan",
+  "dominantLabel": "Berawan",
+  "slots": {
+    "pagi": {
+      "label": "Pagi",
+      "range": "04:00–10:59",
+      "count": 0,
+      "avgTempC": null,
+      "minTempC": null,
+      "maxTempC": null,
+      "avgHumidityPct": null,
+      "avgRainProbPct": null,
+      "rainyPct": null
+    },
+    "siang": {
+      "label": "Siang",
+      "range": "11:00–14:59",
+      "count": 0,
+      "avgTempC": null,
+      "minTempC": null,
+      "maxTempC": null,
+      "avgHumidityPct": null,
+      "avgRainProbPct": null,
+      "rainyPct": null
+    },
+    "sore": {
+      "label": "Sore",
+      "range": "15:00–18:59",
+      "count": 0,
+      "avgTempC": null,
+      "minTempC": null,
+      "maxTempC": null,
+      "avgHumidityPct": null,
+      "avgRainProbPct": null,
+      "rainyPct": null
+    },
+    "malam": {
+      "label": "Malam",
+      "range": "19:00–03:59",
+      "count": 1,
+      "avgTempC": 25.8,
+      "minTempC": 25.8,
+      "maxTempC": 25.8,
+      "avgHumidityPct": 88,
+      "avgRainProbPct": 93,
+      "rainyPct": 0
+    }
+  },
+  "distribution": {
+    "cerah": {
+      "count": 0,
+      "pct": 0
+    },
+    "berawan": {
+      "count": 1,
+      "pct": 100
+    },
+    "hujan": {
+      "count": 0,
+      "pct": 0
+    }
+  },
+  "records": {
+    "hottest": {
+      "tempC": 25.8,
+      "dateWIB": "2026-12-28",
+      "session": "malam",
+      "condition": "Berawan"
+    },
+    "coolest": {
+      "tempC": 25.8,
+      "dateWIB": "2026-12-28",
+      "session": "malam",
+      "condition": "Berawan"
+    },
+    "mostHumid": {
+      "humidityPct": 88,
+      "dateWIB": "2026-12-28",
+      "session": "malam",
+      "condition": "Berawan"
+    },
+    "windiest": {
+      "windKmh": 3.2,
+      "dateWIB": "2026-12-28",
+      "session": "malam",
+      "condition": "Berawan"
+    }
+  }
+}

@@ -1,94 +1,16 @@
 {
-  "location": {
-    "name": "Purwokerto, Jawa Tengah",
-    "latitude": -7.4244,
-    "longitude": 109.2396,
-    "timezone": "Asia/Jakarta"
-  },
-  "dateWIB": "2026-12-28",
-  "updatedAtWIB": "2026-12-28 20:41 WIB",
-  "current": {
-    "tempC": 25.8,
-    "feelsLikeC": 31.3,
-    "humidityPct": 88,
-    "windKmh": 3.2,
-    "precipMm": 0,
-    "weatherCode": 3,
-    "isDay": false,
-    "moodKey": "night-cloudy",
-    "condition": "Berawan",
-    "moodText": "Malam teduh berselimut awan di atas Purwokerto."
-  },
-  "daily": [
-    {
-      "date": "2026-12-28",
-      "weatherCode": 95,
-      "condition": "Badai Petir",
-      "moodKey": "thunderstorm",
-      "tempMinC": 23.4,
-      "tempMaxC": 30.7,
-      "precipMm": 16.4,
-      "precipProbPct": 93
-    },
-    {
-      "date": "2026-12-29",
-      "weatherCode": 80,
-      "condition": "Hujan Lokal Ringan",
-      "moodKey": "rain",
-      "tempMinC": 24.7,
-      "tempMaxC": 29.5,
-      "precipMm": 8.5,
-      "precipProbPct": 91
-    },
-    {
-      "date": "2026-12-30",
-      "weatherCode": 95,
-      "condition": "Badai Petir",
-      "moodKey": "thunderstorm",
-      "tempMinC": 24,
-      "tempMaxC": 28.5,
-      "precipMm": 21.8,
-      "precipProbPct": 90
-    },
-    {
-      "date": "2026-12-31",
-      "weatherCode": 80,
-      "condition": "Hujan Lokal Ringan",
-      "moodKey": "rain",
-      "tempMinC": 23.9,
-      "tempMaxC": 29.8,
-      "precipMm": 6.4,
-      "precipProbPct": 67
-    },
-    {
-      "date": "2027-01-01",
-      "weatherCode": 55,
-      "condition": "Gerimis Lebat",
-      "moodKey": "drizzle",
-      "tempMinC": 24.5,
-      "tempMaxC": 31.4,
-      "precipMm": 7.2,
-      "precipProbPct": 74
-    },
-    {
-      "date": "2027-01-02",
-      "weatherCode": 80,
-      "condition": "Hujan Lokal Ringan",
-      "moodKey": "rain",
-      "tempMinC": 23.6,
-      "tempMaxC": 31.2,
-      "precipMm": 5.7,
-      "precipProbPct": 86
-    },
-    {
-      "date": "2027-01-03",
-      "weatherCode": 80,
-      "condition": "Hujan Lokal Ringan",
-      "moodKey": "rain",
-      "tempMinC": 23.6,
-      "tempMaxC": 30.2,
-      "precipMm": 9.9,
-      "precipProbPct": 86
-    }
-  ]
+  "updated_at": "2026-12-28 21:16 WIB",
+  "date": "2026-12-28",
+  "timestamp": "2026-12-28T21:16:00+07:00",
+  "session": "Malam",
+  "temperature_c": 25.9,
+  "apparent_temperature_c": 31.3,
+  "humidity_pct": 87,
+  "wind_kmh": 3,
+  "precip_prob_pct": 93,
+  "temp_min_c": 23,
+  "temp_max_c": 31,
+  "weather_code": 3,
+  "condition": "Berawan",
+  "mood": "malam"
 }

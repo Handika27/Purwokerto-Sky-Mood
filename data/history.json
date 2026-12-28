@@ -1,18 +1,17 @@
 [
   {
-    "dateWIB": "2026-12-28",
-    "updatedAtWIB": "2026-12-28 20:41 WIB",
-    "tempC": 25.8,
-    "feelsLikeC": 31.3,
-    "tempMinC": 23.4,
-    "tempMaxC": 30.7,
-    "humidityPct": 88,
-    "windKmh": 3.2,
-    "precipMm": 16.4,
-    "precipProbPct": 93,
-    "weatherCode": 3,
+    "date": "2026-12-28",
+    "timestamp": "2026-12-28T21:16:00+07:00",
+    "session": "Malam",
+    "temperature_c": 25.9,
+    "apparent_temperature_c": 31.3,
+    "humidity_pct": 87,
+    "wind_kmh": 3,
+    "precip_prob_pct": 93,
+    "temp_min_c": 23,
+    "temp_max_c": 31,
+    "weather_code": 3,
     "condition": "Berawan",
-    "moodKey": "night-cloudy",
-    "isDay": false
+    "mood": "malam"
   }
 ]

@@ -1,108 +1,117 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-mood="berawan">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Purwokerto Sky Mood</title>
-    <meta
-      name="description"
-      content="Suasana langit, prakiraan 7 hari, dan arsip cuaca harian Purwokerto yang diperbarui otomatis setiap pagi."
-    />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='28' cy='26' r='12' fill='%23facc15'/%3E%3Cpath d='M18 48h30a9 9 0 0 0 1-18 13 13 0 0 0-25-2 9 9 0 0 0-6 20Z' fill='%23ffffff'/%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sky Mood — Purwokerto</title>
+    <meta name="description" content="Cuaca realtime Purwokerto, Jawa Tengah dengan arsip jurnal sesi dan grafik tren iklim otomatis." />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body data-theme="light">
-    <main class="container">
+  <body>
+    <main class="app-shell">
+      <!-- Top Bar -->
       <header class="topbar">
-        <div>
-          <p class="eyebrow">Purwokerto, Jawa Tengah</p>
-          <h1 class="site-title">Sky Mood</h1>
+        <div class="topbar__title">
+          <p class="eyebrow">PURWOKERTO, JAWA TENGAH</p>
+          <h1>Sky Mood</h1>
         </div>
-        <div class="status-group">
-          <span id="previewBadge" class="badge hidden">Mode Preview</span>
-          <span id="updatedAt" class="updated-at">Memuat data...</span>
+        <div class="topbar__actions">
+          <span class="live-pill" id="liveBadge">
+            <span class="live-dot" aria-hidden="true"></span>
+            LIVE
+          </span>
+          <button type="button" class="btn-refresh" id="refreshBtn">Segarkan</button>
+          <span class="updated-text" id="updatedAt">Memuat data...</span>
         </div>
       </header>
 
-      <section id="heroCard" class="glass hero-card">
-        <div class="hero-left">
-          <div class="temp-row">
-            <span id="heroTemp" class="hero-temp">--°</span>
-            <div class="hero-condition-wrap">
-              <h2 id="heroCondition" class="hero-condition">Menyiapkan langit...</h2>
-              <p id="heroMood" class="hero-mood">Mengambil catatan suasana terbaru.</p>
+      <!-- Hero / Today Card -->
+      <section class="glass-card hero-card" aria-label="Cuaca saat ini">
+        <div class="hero-card__main">
+          <div class="hero-card__left">
+            <div class="hero-temp-row">
+              <span class="hero-temp" id="currentTemp">--°</span>
+              <span class="hero-condition" id="currentCondition">Memuat...</span>
             </div>
+            <p class="hero-caption" id="currentCaption">Mengambil kondisi langit terkini di atas Purwokerto.</p>
           </div>
+          <div class="hero-card__icon" id="currentIcon" aria-hidden="true"></div>
+        </div>
 
-          <div class="stats-grid">
-            <div class="stat-pill">
-              <span class="stat-label">Terasa</span>
-              <span id="statFeels" class="stat-value">--°C</span>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">Kelembapan</span>
-              <span id="statHumidity" class="stat-value">--%</span>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">Angin</span>
-              <span id="statWind" class="stat-value">-- km/j</span>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">Peluang Hujan</span>
-              <span id="statRainProb" class="stat-value">--%</span>
-            </div>
+        <div class="metrics-grid">
+          <div class="sub-card metric-box">
+            <span class="metric-label">Terasa</span>
+            <strong class="metric-value" id="metricFeels">--°C</strong>
+          </div>
+          <div class="sub-card metric-box">
+            <span class="metric-label">Kelembapan</span>
+            <strong class="metric-value" id="metricHumidity">--%</strong>
+          </div>
+          <div class="sub-card metric-box">
+            <span class="metric-label">Angin</span>
+            <strong class="metric-value" id="metricWind">-- km/j</strong>
+          </div>
+          <div class="sub-card metric-box">
+            <span class="metric-label">Peluang Hujan</span>
+            <strong class="metric-value" id="metricRain">--%</strong>
           </div>
         </div>
-
-        <div id="heroIcon" class="hero-icon" aria-hidden="true"></div>
       </section>
 
-      <section id="errorBanner" class="glass error-banner hidden">
-        Data belum tersedia. Jalankan <strong>Actions → Daily Sky Mood Update → Run workflow</strong> di repositori GitHub, atau jalankan <code>npm run update</code> di terminal lalu buka lewat server lokal (misal <em>Live Server</em>).
-      </section>
-
-      <section class="glass panel">
-        <div class="panel-head">
-          <h3>Prakiraan 7 Hari</h3>
-          <span class="panel-sub">Rentang suhu minimum – maksimum</span>
+      <!-- 7-Day Forecast -->
+      <section class="glass-card section-card" aria-label="Prakiraan 7 hari">
+        <div class="section-head">
+          <h2>Prakiraan 7 Hari</h2>
+          <span class="section-meta">Realtime dari Open-Meteo</span>
         </div>
-        <div id="forecastList" class="forecast-list"></div>
+        <div class="forecast-list" id="forecastList">
+          <p class="empty-inline">Memuat prakiraan...</p>
+        </div>
       </section>
 
-      <section class="glass panel">
-        <div class="panel-head">
-          <h3>Arsip Harian</h3>
-          <span id="archiveCount" class="panel-sub">0 catatan tersimpan</span>
+      <!-- Analytics & Trend SVG -->
+      <section class="glass-card section-card" aria-label="Analitik dan tren iklim">
+        <div class="section-head">
+          <h2>Analitik &amp; Tren Iklim</h2>
+          <span class="section-meta" id="analyticsMeta">Memuat arsip...</span>
         </div>
-        <div id="archiveGrid" class="archive-grid"></div>
+
+        <div class="slot-grid" id="slotSummaryGrid"></div>
+
+        <figure class="trend-embed">
+          <img id="trendChartImg" src="./assets/trend-chart.svg" alt="Grafik rata-rata suhu per sesi dan rekor iklim Purwokerto" loading="eager" />
+          <p class="trend-fallback" id="trendFallback" hidden>Grafik tren belum tersedia. Jalankan <code>node scripts/fetch-weather.mjs</code> atau GitHub Actions.</p>
+        </figure>
       </section>
 
-      <footer class="footer">
-        <div class="preview-bar" role="group" aria-label="Coba preview suasana langit">
-          <span class="preview-label">Preview suasana:</span>
-          <button type="button" class="preview-btn active" data-mood="live">Asli</button>
-          <button type="button" class="preview-btn" data-mood="sunny">Cerah</button>
-          <button type="button" class="preview-btn" data-mood="cloudy">Berawan</button>
-          <button type="button" class="preview-btn" data-mood="rain">Hujan</button>
-          <button type="button" class="preview-btn" data-mood="thunderstorm">Badai</button>
-          <button type="button" class="preview-btn" data-mood="night-clear">Malam</button>
+      <!-- Daily Session Journal -->
+      <section class="glass-card section-card" aria-label="Jurnal sesi harian">
+        <div class="section-head">
+          <h2>Jurnal Sesi Harian</h2>
+          <span class="section-meta" id="sessionCount">0 catatan tersimpan</span>
         </div>
-        <p class="credit">
-          Data otomatis dari Open-Meteo • Diperbarui tiap pagi via GitHub Actions
-        </p>
+        <div class="session-grid" id="sessionGrid">
+          <p class="empty-inline">Memuat jurnal sesi...</p>
+        </div>
+      </section>
+
+      <!-- Footer & Mood Preview -->
+      <footer class="site-footer">
+        <div class="mood-bar" role="group" aria-label="Preview suasana">
+          <span class="mood-bar__label">Preview suasana:</span>
+          <div class="mood-bar__buttons" id="moodSwitcher">
+            <button type="button" class="mood-pill is-active" data-preview="realtime">Realtime</button>
+            <button type="button" class="mood-pill" data-preview="cerah">Cerah</button>
+            <button type="button" class="mood-pill" data-preview="berawan">Berawan</button>
+            <button type="button" class="mood-pill" data-preview="hujan">Hujan</button>
+            <button type="button" class="mood-pill" data-preview="badai">Badai</button>
+            <button type="button" class="mood-pill" data-preview="malam">Malam</button>
+          </div>
+        </div>
+        <p class="footer-note">Cuaca realtime langsung dari Open-Meteo &bull; Arsip sesi &amp; analitik diperbarui 3&times; sehari (07:17, 12:17, 16:17 WIB) via GitHub Actions</p>
       </footer>
     </main>
 
-    <script src="./app.js" defer></script>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

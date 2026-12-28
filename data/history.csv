@@ -1,2 +1,2 @@
-date_wib,updated_at_wib,temp_c,feels_like_c,temp_min_c,temp_max_c,humidity_pct,wind_kmh,precip_mm,precip_prob_pct,weather_code,condition,mood_key,is_day
-"2026-12-28","2026-12-28 20:41 WIB","25.8","31.3","23.4","30.7","88","3.2","16.4","93","3","Berawan","night-cloudy","false"
+date,timestamp,session,temperature_c,apparent_temperature_c,humidity_pct,wind_kmh,precip_prob_pct,temp_min_c,temp_max_c,weather_code,condition,mood
+"2026-12-28","2026-12-28T21:16:00+07:00","Malam","25.9","31.3","87","3","93","23","31","3","Berawan","malam"
