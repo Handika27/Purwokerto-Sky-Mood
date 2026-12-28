@@ -1,20 +1,25 @@
-name: Daily Sky Mood Update
+name: Daily Sky Mood Archive
 
 on:
   schedule:
-    # 00:17 UTC = 07:17 WIB (pagi, menit ganjil agar tidak antre)
+    # Jadwal UTC (WIB = UTC+7), menit ganjil menghindari antrean :00/:30:
+    # 00:17 UTC = 07:17 WIB (Sesi Pagi)
+    # 05:17 UTC = 12:17 WIB (Sesi Siang)
+    # 09:17 UTC = 16:17 WIB (Sesi Sore)
     - cron: '17 0 * * *'
+    - cron: '17 5 * * *'
+    - cron: '17 9 * * *'
   workflow_dispatch:
 
 concurrency:
-  group: sky-mood-update
+  group: sky-mood-archive
   cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  update-weather:
+  update-archive:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -25,27 +30,27 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Fetch Purwokerto weather & generate SVG
-        id: weather
+      - name: Log session archive, compute stats & rebuild SVG chart
+        id: archive
         run: node scripts/fetch-weather.mjs
 
-      - name: Commit and push updated weather data
+      - name: Commit and push updated archive & analytics
         env:
           COMMIT_NAME: ${{ secrets.COMMIT_NAME }}
           COMMIT_EMAIL: ${{ secrets.COMMIT_EMAIL }}
-          COMMIT_MSG: ${{ steps.weather.outputs.summary }}
+          COMMIT_MSG: ${{ steps.archive.outputs.summary }}
         run: |
           if [ -n "$(git status --porcelain -- data/ assets/ README.md)" ]; then
             if [ -n "$COMMIT_EMAIL" ]; then
-              git config user.name "${COMMIT_NAME:-handika27}"
+              git config user.name "${COMMIT_NAME:-Handika27}"
               git config user.email "$COMMIT_EMAIL"
             else
               git config user.name "github-actions[bot]"
               git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             fi
             git add data/ assets/ README.md
-            git commit -m "${COMMIT_MSG:-sky: daily weather update}"
+            git commit -m "${COMMIT_MSG:-archive: update climate journal & stats}"
             git push
           else
-            echo "Tidak ada perubahan data."
+            echo "Tidak ada perubahan arsip."
           fi
