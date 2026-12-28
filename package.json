@@ -1,0 +1,13 @@
+{
+  "name": "purwokerto-sky-mood",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mini web cuaca visual Purwokerto yang diperbarui otomatis setiap pagi via GitHub Actions dan Open-Meteo.",
+  "scripts": {
+    "update": "node scripts/fetch-weather.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

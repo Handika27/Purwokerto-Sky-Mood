@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Purwokerto Sky Mood</title>
+    <meta
+      name="description"
+      content="Suasana langit, prakiraan 7 hari, dan arsip cuaca harian Purwokerto yang diperbarui otomatis setiap pagi."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='28' cy='26' r='12' fill='%23facc15'/%3E%3Cpath d='M18 48h30a9 9 0 0 0 1-18 13 13 0 0 0-25-2 9 9 0 0 0-6 20Z' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme="light">
+    <main class="container">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Purwokerto, Jawa Tengah</p>
+          <h1 class="site-title">Sky Mood</h1>
+        </div>
+        <div class="status-group">
+          <span id="previewBadge" class="badge hidden">Mode Preview</span>
+          <span id="updatedAt" class="updated-at">Memuat data...</span>
+        </div>
+      </header>
+
+      <section id="heroCard" class="glass hero-card">
+        <div class="hero-left">
+          <div class="temp-row">
+            <span id="heroTemp" class="hero-temp">--°</span>
+            <div class="hero-condition-wrap">
+              <h2 id="heroCondition" class="hero-condition">Menyiapkan langit...</h2>
+              <p id="heroMood" class="hero-mood">Mengambil catatan suasana terbaru.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-pill">
+              <span class="stat-label">Terasa</span>
+              <span id="statFeels" class="stat-value">--°C</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Kelembapan</span>
+              <span id="statHumidity" class="stat-value">--%</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Angin</span>
+              <span id="statWind" class="stat-value">-- km/j</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Peluang Hujan</span>
+              <span id="statRainProb" class="stat-value">--%</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="heroIcon" class="hero-icon" aria-hidden="true"></div>
+      </section>
+
+      <section id="errorBanner" class="glass error-banner hidden">
+        Data belum tersedia. Jalankan <strong>Actions → Daily Sky Mood Update → Run workflow</strong> di repositori GitHub, atau jalankan <code>npm run update</code> di terminal lalu buka lewat server lokal (misal <em>Live Server</em>).
+      </section>
+
+      <section class="glass panel">
+        <div class="panel-head">
+          <h3>Prakiraan 7 Hari</h3>
+          <span class="panel-sub">Rentang suhu minimum – maksimum</span>
+        </div>
+        <div id="forecastList" class="forecast-list"></div>
+      </section>
+
+      <section class="glass panel">
+        <div class="panel-head">
+          <h3>Arsip Harian</h3>
+          <span id="archiveCount" class="panel-sub">0 catatan tersimpan</span>
+        </div>
+        <div id="archiveGrid" class="archive-grid"></div>
+      </section>
+
+      <footer class="footer">
+        <div class="preview-bar" role="group" aria-label="Coba preview suasana langit">
+          <span class="preview-label">Preview suasana:</span>
+          <button type="button" class="preview-btn active" data-mood="live">Asli</button>
+          <button type="button" class="preview-btn" data-mood="sunny">Cerah</button>
+          <button type="button" class="preview-btn" data-mood="cloudy">Berawan</button>
+          <button type="button" class="preview-btn" data-mood="rain">Hujan</button>
+          <button type="button" class="preview-btn" data-mood="thunderstorm">Badai</button>
+          <button type="button" class="preview-btn" data-mood="night-clear">Malam</button>
+        </div>
+        <p class="credit">
+          Data otomatis dari Open-Meteo • Diperbarui tiap pagi via GitHub Actions
+        </p>
+      </footer>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

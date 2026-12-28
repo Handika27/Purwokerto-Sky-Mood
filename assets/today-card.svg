@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="286" viewBox="0 0 760 286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+  </defs>
+  <rect width="760" height="286" rx="22" fill="url(#sky)" />
+  <text x="36" y="42" font-size="12" font-weight="700" letter-spacing="1.2" fill="rgba(248, 250, 252, 0.8)">PURWOKERTO, JAWA TENGAH</text>
+  <text x="724" y="42" text-anchor="end" font-size="11.5" fill="rgba(248, 250, 252, 0.8)">Diperbarui 2026-12-28 20:10 WIB</text>
+  <text x="36" y="114" font-size="64" font-weight="700" fill="#f8fafc">26°</text>
+  <text x="166" y="88" font-size="22" font-weight="700" fill="#f8fafc">Gerimis Ringan</text>
+  <text x="166" y="112" font-size="13" fill="rgba(248, 250, 252, 0.8)">Rintik ringan turun perlahan, suasana terasa adem.</text>
+  <rect x="36" y="135" width="540" height="30" rx="15" fill="rgba(15, 23, 42, 0.25)" />
+  <text x="52" y="155" font-size="12" font-weight="600" fill="#f8fafc">Terasa 32°C  •  Kelembapan 89%  •  Angin 3 km/j  •  Peluang hujan 93%</text>
+  <g transform="translate(604, 48) scale(0.95)">
+    
+        <path d="M30 66h58a15 15 0 0 0 2-29.9A21 21 0 0 0 49.5 32 14 14 0 0 0 30 66Z" fill="#e2e8f0" />
+        <circle cx="42" cy="82" r="3.5" fill="#bae6fd" />
+        <circle cx="60" cy="88" r="3.5" fill="#bae6fd" />
+        <circle cx="78" cy="82" r="3.5" fill="#bae6fd" />
+  </g>
+  <line x1="36" y1="184" x2="724" y2="184" stroke="rgba(255, 255, 255, 0.22)" stroke-width="1" />
+  
+        <text x="85.1" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(248, 250, 252, 0.8)">Hari ini</text>
+        <rect x="81.1" y="216" width="8" height="28" rx="4" fill="rgba(255, 255, 255, 0.22)" />
+        <rect x="81.1" y="218.4" width="8" height="25.6" rx="4" fill="#bae6fd" />
+        <text x="85.1" y="264" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f8fafc">23°–31°</text>
+
+        <text x="183.4" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(248, 250, 252, 0.8)">Sel</text>
+        <rect x="179.4" y="216" width="8" height="28" rx="4" fill="rgba(255, 255, 255, 0.22)" />
+        <rect x="179.4" y="222.7" width="8" height="16.8" rx="4" fill="#bae6fd" />
+        <text x="183.4" y="264" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f8fafc">25°–30°</text>
+
+        <text x="281.7" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(248, 250, 252, 0.8)">Rab</text>
+        <rect x="277.7" y="216" width="8" height="28" rx="4" fill="rgba(255, 255, 255, 0.22)" />
+        <rect x="277.7" y="226.2" width="8" height="15.8" rx="4" fill="#bae6fd" />
+        <text x="281.7" y="264" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f8fafc">24°–29°</text>
+
+        <text x="380.0" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(248, 250, 252, 0.8)">Kam</text>
+        <rect x="376.0" y="216" width="8" height="28" rx="4" fill="rgba(255, 255, 255, 0.22)" />
+        <rect x="376.0" y="221.6" width="8" height="20.7" rx="4" fill="#bae6fd" />
+        <text x="380.0" y="264" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f8fafc">24°–30°</text>
+
+        <text x="478.3" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(248, 250, 252, 0.8)">Jum</text>
+        <rect x="474.3" y="216" width="8" height="28" rx="4" fill="rgba(255, 255, 255, 0.22)" />
+        <rect x="474.3" y="216.0" width="8" height="24.2" rx="4" fill="#bae6fd" />
+        <text x="478.3" y="264" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f8fafc">25°–31°</text>
+
+        <text x="576.6" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(248, 250, 252, 0.8)">Sab</text>
+        <rect x="572.6" y="216" width="8" height="28" rx="4" fill="rgba(255, 255, 255, 0.22)" />
+        <rect x="572.6" y="216.7" width="8" height="26.6" rx="4" fill="#bae6fd" />
+        <text x="576.6" y="264" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f8fafc">24°–31°</text>
+
+        <text x="674.9" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(248, 250, 252, 0.8)">Min</text>
+        <rect x="670.9" y="216" width="8" height="28" rx="4" fill="rgba(255, 255, 255, 0.22)" />
+        <rect x="670.9" y="220.2" width="8" height="23.1" rx="4" fill="#bae6fd" />
+        <text x="674.9" y="264" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f8fafc">24°–30°</text>
+</svg>
