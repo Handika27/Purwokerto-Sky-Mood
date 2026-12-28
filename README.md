@@ -1,11 +1,12 @@
 # Purwokerto Sky Mood
 
-Aplikasi cuaca visual **Purwokerto** dengan dua peran terpisah agar tidak tumpang tindih:
+Aplikasi cuaca visual **Purwokerto** dengan dua peran fitur utama:
 
 - **Website (Realtime di Browser):** Mengambil cuaca terkini & prakiraan 7 hari langsung dari **Open-Meteo** setiap kali dibuka (dengan `data/latest.json` hanya sebagai cadangan offline).
 - **GitHub Actions (Auto-Archive 3× Sehari):** Berjalan otomatis setiap **Pagi (`07:17 WIB`), Siang (`12:17 WIB`), dan Sore (`16:17 WIB`)** untuk mencatat jurnal sesi historis, menghitung rata-rata & rekor suhu, serta menggambar ulang grafik tren SVG.
 
 **Live Website:** https://handika27.github.io/Purwokerto-Sky-Mood/
+
 ![Banner Cuaca Purwokerto Sky Mood](./assets/today-card.svg)
 
 ## Jurnal & Statistik Iklim
