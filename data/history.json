@@ -1,18 +1,18 @@
 [
   {
     "dateWIB": "2026-12-28",
-    "updatedAtWIB": "2026-12-28 20:10 WIB",
-    "tempC": 25.9,
-    "feelsLikeC": 31.5,
+    "updatedAtWIB": "2026-12-28 20:41 WIB",
+    "tempC": 25.8,
+    "feelsLikeC": 31.3,
     "tempMinC": 23.4,
     "tempMaxC": 30.7,
-    "humidityPct": 89,
-    "windKmh": 2.8,
+    "humidityPct": 88,
+    "windKmh": 3.2,
     "precipMm": 16.4,
     "precipProbPct": 93,
-    "weatherCode": 51,
-    "condition": "Gerimis Ringan",
-    "moodKey": "drizzle",
+    "weatherCode": 3,
+    "condition": "Berawan",
+    "moodKey": "night-cloudy",
     "isDay": false
   }
 ]

@@ -11,7 +11,7 @@ Mini web cuaca visual untuk Purwokerto yang suasana warna, ikon SVG, prakiraan 7
 
 | Terakhir Diperbarui | Kondisi | Suhu | Min / Maks | Kelembapan | Peluang Hujan |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| 2026-12-28 20:10 WIB | Gerimis Ringan | 25.9°C | 23.4°C / 30.7°C | 89% | 93% |
+| 2026-12-28 20:41 WIB | Berawan | 25.8°C | 23.4°C / 30.7°C | 88% | 93% |
 <!-- SKYMOOD:END -->
 
 ## Dataset Harian

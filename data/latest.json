@@ -6,18 +6,18 @@
     "timezone": "Asia/Jakarta"
   },
   "dateWIB": "2026-12-28",
-  "updatedAtWIB": "2026-12-28 20:10 WIB",
+  "updatedAtWIB": "2026-12-28 20:41 WIB",
   "current": {
-    "tempC": 25.9,
-    "feelsLikeC": 31.5,
-    "humidityPct": 89,
-    "windKmh": 2.8,
-    "precipMm": 0.03,
-    "weatherCode": 51,
+    "tempC": 25.8,
+    "feelsLikeC": 31.3,
+    "humidityPct": 88,
+    "windKmh": 3.2,
+    "precipMm": 0,
+    "weatherCode": 3,
     "isDay": false,
-    "moodKey": "drizzle",
-    "condition": "Gerimis Ringan",
-    "moodText": "Rintik ringan turun perlahan, suasana terasa adem."
+    "moodKey": "night-cloudy",
+    "condition": "Berawan",
+    "moodText": "Malam teduh berselimut awan di atas Purwokerto."
   },
   "daily": [
     {
