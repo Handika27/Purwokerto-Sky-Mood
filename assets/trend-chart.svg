@@ -19,17 +19,14 @@
   </defs>
 
   <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
-    <!-- Background bergaya Today Card -->
     <rect x="0.75" y="0.75" width="878.5" height="338.5" rx="20" fill="url(#cardBg)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
     <rect x="0.75" y="0.75" width="878.5" height="338.5" rx="20" fill="url(#ambientGlow)" />
 
-    <!-- Header -->
     <text x="32" y="34" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#7dd3fc">JURNAL IKLIM PURWOKERTO • AUTO-ARCHIVE</text>
-    <text x="848" y="34" text-anchor="end" font-size="11.5" fill="#94a3b8">2026-12-28 21:16 WIB</text>
+    <text x="848" y="34" text-anchor="end" font-size="11.5" fill="#94a3b8">2026-12-28 21:30 WIB</text>
     <text x="32" y="62" font-size="22" font-weight="700" fill="#f8fafc">Rata-Rata Suhu per Sesi</text>
     <text x="32" y="83" font-size="12.5" fill="#94a3b8">1 catatan sesi tersimpan dalam 1 hari</text>
 
-    <!-- Gridlines & Y-Axis -->
     <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
       <line x1="68" y1="122" x2="496" y2="122" />
       <line x1="68" y1="184.0" x2="496" y2="184.0" stroke-dasharray="3 4" />
@@ -41,7 +38,6 @@
       <text x="58" y="250">18°</text>
     </g>
 
-    <!-- Bars -->
     
         
           <rect x="94.5" y="220.0" width="54" height="26" rx="8"
@@ -65,27 +61,26 @@
         <text x="335.5" y="284" text-anchor="middle" font-size="10.5" fill="#94a3b8">0 sesi</text>
       
         
-          <rect x="415.5" y="191.6" width="54" height="54.4" rx="9" fill="url(#barGrad)" />
-          <text x="442.5" y="182.6" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">25.9°</text>
+          <rect x="415.5" y="190.9" width="54" height="55.1" rx="9" fill="url(#barGrad)" />
+          <text x="442.5" y="181.9" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">26.0°</text>
         
         <text x="442.5" y="268" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f1f5f9">Malam</text>
         <text x="442.5" y="284" text-anchor="middle" font-size="10.5" fill="#94a3b8">1 sesi</text>
       
 
-    <!-- Panel Kaca Rekor -->
     <rect x="520" y="108" width="328" height="176" rx="16" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.11)" stroke-width="1" />
     <text x="540" y="135" font-size="13" font-weight="700" fill="#f1f5f9">Rekor Selama Pencatatan</text>
 
     <text x="540" y="164" font-size="12" fill="#94a3b8">Tertinggi</text>
-    <text x="828" y="164" text-anchor="end" font-size="12.5" font-weight="700" fill="#fb923c">25.9°C (12-28)</text>
+    <text x="828" y="164" text-anchor="end" font-size="12.5" font-weight="700" fill="#fb923c">26.0°C (12-28)</text>
     <line x1="540" y1="176" x2="828" y2="176" stroke="rgba(255,255,255,0.08)" />
 
     <text x="540" y="196" font-size="12" fill="#94a3b8">Terendah</text>
-    <text x="828" y="196" text-anchor="end" font-size="12.5" font-weight="700" fill="#38bdf8">25.9°C (12-28)</text>
+    <text x="828" y="196" text-anchor="end" font-size="12.5" font-weight="700" fill="#38bdf8">26.0°C (12-28)</text>
     <line x1="540" y1="208" x2="828" y2="208" stroke="rgba(255,255,255,0.08)" />
 
     <text x="540" y="228" font-size="12" fill="#94a3b8">Paling lembap</text>
-    <text x="828" y="228" text-anchor="end" font-size="12.5" font-weight="700" fill="#f8fafc">87% (12-28)</text>
+    <text x="828" y="228" text-anchor="end" font-size="12.5" font-weight="700" fill="#f8fafc">86% (12-28)</text>
 
     <text x="540" y="254" font-size="10" fill="#cbd5e1">Proporsi Kondisi (0% Cerah • 100% Berawan • 0% Hujan)</text>
     <rect x="540" y="264" width="288" height="6" rx="3" fill="rgba(255,255,255,0.10)" />
@@ -95,7 +90,6 @@
       <rect x="828" y="264" width="0" height="6" fill="#38bdf8" />
     </g>
 
-    <!-- Footer SVG -->
     <line x1="32" y1="302" x2="848" y2="302" stroke="rgba(255,255,255,0.08)" />
     <text x="32" y="322" font-size="11" fill="#94a3b8">Web: cuaca realtime di browser  •  Arsip 3× sehari (07:17, 12:17, 16:17 WIB)  •  Selisih siang–pagi: Menunggu pagi &amp; siang</text>
   </g>

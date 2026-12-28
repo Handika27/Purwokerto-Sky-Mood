@@ -89,18 +89,80 @@ function resolveSession(hourNum) {
 
 function mapWeather(code, isDay = 1) {
   if (code === 0 || code === 1) {
-    return { condition: isDay ? "Cerah" : "Cerah Malam", mood: isDay ? "cerah" : "malam", group: "cerah" };
+    return {
+      condition: isDay ? "Cerah" : "Cerah Malam",
+      mood: isDay ? "cerah" : "malam",
+      group: "cerah",
+      caption: isDay ? "Langit terbuka dan terang di atas Purwokerto." : "Malam tenang dengan langit jernih di atas Purwokerto.",
+      kind: isDay ? "sun" : "moon",
+    };
   }
   if (code === 2 || code === 3 || code === 45 || code === 48) {
-    return { condition: code === 2 ? "Cerah Berawan" : "Berawan", mood: isDay ? "berawan" : "malam", group: "berawan" };
+    return {
+      condition: code === 2 ? "Cerah Berawan" : "Berawan",
+      mood: isDay ? "berawan" : "malam",
+      group: "berawan",
+      caption: isDay ? "Awan lembut menaungi langit Purwokerto hari ini." : "Malam teduh berselimut awan di atas Purwokerto.",
+      kind: isDay ? "cloud" : "cloud-moon",
+    };
   }
   if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
-    return { condition: code >= 63 || code >= 81 ? "Hujan" : "Gerimis", mood: "hujan", group: "hujan" };
+    return {
+      condition: code >= 63 || code >= 81 ? "Hujan" : "Gerimis",
+      mood: "hujan",
+      group: "hujan",
+      caption: "Rintik hujan membasahi sudut-sudut Purwokerto.",
+      kind: "rain",
+    };
   }
   if (code >= 95) {
-    return { condition: "Badai Petir", mood: "badai", group: "hujan" };
+    return {
+      condition: "Badai Petir",
+      mood: "badai",
+      group: "hujan",
+      caption: "Awan tebal disertai potensi petir di sekitar Purwokerto.",
+      kind: "storm",
+    };
   }
-  return { condition: "Berawan", mood: isDay ? "berawan" : "malam", group: "berawan" };
+  return {
+    condition: "Berawan",
+    mood: isDay ? "berawan" : "malam",
+    group: "berawan",
+    caption: "Suasana langit tenang di atas Purwokerto.",
+    kind: isDay ? "cloud" : "cloud-moon",
+  };
+}
+
+function getWeatherIconInner(kind) {
+  switch (kind) {
+    case "sun":
+      return `
+        <circle cx="32" cy="32" r="14" fill="#fbbf24" />
+        <g stroke="#fde047" stroke-width="3.2" stroke-linecap="round">
+          <line x1="32" y1="8" x2="32" y2="14" /><line x1="32" y1="50" x2="32" y2="56" />
+          <line x1="8" y1="32" x2="14" y2="32" /><line x1="50" y1="32" x2="56" y2="32" />
+          <line x1="15" y1="15" x2="19.5" y2="19.5" /><line x1="44.5" y1="44.5" x2="49" y2="49" />
+          <line x1="49" y1="15" x2="44.5" y2="19.5" /><line x1="19.5" y1="44.5" x2="15" y2="49" />
+        </g>`;
+    case "moon":
+      return `<path d="M41.5 14.5A19 19 0 1 0 49.5 42 15.5 15.5 0 0 1 41.5 14.5Z" fill="#facc15" />`;
+    case "cloud-moon":
+      return `
+        <path d="M26 11a14 14 0 1 0 12 21.3A11.5 11.5 0 0 1 26 11Z" fill="#facc15" />
+        <path d="M22 48h25a10 10 0 0 0 1.4-19.9A13 13 0 0 0 23.6 26a9.5 9.5 0 0 0-1.6 18.8V48Z" fill="#e2e8f0" />`;
+    case "rain":
+      return `
+        <path d="M18 39h27a9.5 9.5 0 0 0 1.3-18.9A12.5 12.5 0 0 0 22.5 18a9 9 0 0 0-4.5 21Z" fill="#cbd5e1" />
+        <g stroke="#38bdf8" stroke-width="3" stroke-linecap="round">
+          <line x1="23" y1="44" x2="20" y2="53" /><line x1="33" y1="44" x2="30" y2="53" /><line x1="43" y1="44" x2="40" y2="53" />
+        </g>`;
+    case "storm":
+      return `
+        <path d="M17 37h28a9.5 9.5 0 0 0 1.3-18.9A12.5 12.5 0 0 0 22.5 16a9 9 0 0 0-5.5 21Z" fill="#94a3b8" />
+        <path d="M34 39l-8 11h6l-2 9 10-12h-6l3-8h-3Z" fill="#facc15" />`;
+    default:
+      return `<path d="M18 44h28a10 10 0 0 0 1.4-19.9A13 13 0 0 0 22.6 22a9.5 9.5 0 0 0-4.6 22Z" fill="#e2e8f0" />`;
+  }
 }
 
 function shortDate(dateStr) {
@@ -140,6 +202,86 @@ function loadHistory(filePath) {
   } catch {
     return [];
   }
+}
+
+function buildTodayCardSvg(entry, stampLabel, isDay) {
+  const info = mapWeather(entry.weather_code, isDay);
+  const t = MOOD_THEMES[entry.mood] || MOOD_THEMES.berawan;
+
+  const tempInt = Math.round(entry.temperature_c);
+  const tempText = `${tempInt}°`;
+  const condX = 58 + String(tempInt).length * 41 + 42;
+
+  const metrics = [
+    { label: "Terasa", value: `${Math.round(entry.apparent_temperature_c)}°C` },
+    { label: "Kelembapan", value: `${Math.round(entry.humidity_pct)}%` },
+    { label: "Angin", value: `${Math.round(entry.wind_kmh)} km/j` },
+    { label: "Peluang Hujan", value: `${Math.round(entry.precip_prob_pct)}%` },
+  ];
+
+  const cardW = 180.5;
+  const gap = 14;
+  const metricMarkup = metrics
+    .map((m, i) => {
+      const x = 58 + i * (cardW + gap);
+      return `
+        <rect x="${x.toFixed(1)}" y="226" width="${cardW}" height="64" rx="14"
+              fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
+        <text x="${(x + 18).toFixed(1)}" y="248" font-size="11.5" fill="#94a3b8">${m.label}</text>
+        <text x="${(x + 18).toFixed(1)}" y="273" font-size="17.5" font-weight="700" fill="#f8fafc">${escapeXml(m.value)}</text>
+      `;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Banner Cuaca Purwokerto Sky Mood">
+  <defs>
+    <linearGradient id="outerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14" />
+      <stop offset="55%" stop-color="#0b121e" />
+      <stop offset="100%" stop-color="#070b12" />
+    </linearGradient>
+    <linearGradient id="innerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${t.bgStart}" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="${t.bgEnd}" stop-opacity="0.88" />
+    </linearGradient>
+    <radialGradient id="todayGlow" cx="82%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="${t.glow}" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="${t.glow}" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <!-- Backdrop gelap penuh -->
+    <rect x="0.75" y="0.75" width="878.5" height="338.5" rx="22" fill="url(#outerBg)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+
+    <!-- Header Sky Mood -->
+    <text x="30" y="34" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#94a3b8">PURWOKERTO, JAWA TENGAH</text>
+    <text x="30" y="64" font-size="28" font-weight="800" letter-spacing="-0.6" fill="#f8fafc">Sky Mood</text>
+
+    <!-- Badge LIVE & Timestamp -->
+    <rect x="568" y="36" width="76" height="28" rx="14" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.36)" stroke-width="1" />
+    <circle cx="586" cy="50" r="3.8" fill="#34d399" />
+    <text x="598" y="54" font-size="11" font-weight="700" letter-spacing="0.6" fill="#6ee7b7">LIVE</text>
+    <text x="850" y="54" text-anchor="end" font-size="12" fill="#94a3b8">Update ${escapeXml(stampLabel)}</text>
+
+    <!-- Inner Glass Card -->
+    <rect x="28" y="88" width="824" height="224" rx="20" fill="url(#innerBg)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
+    <rect x="28" y="88" width="824" height="224" rx="20" fill="url(#todayGlow)" />
+
+    <!-- Suhu & Kondisi -->
+    <text x="58" y="168" font-size="68" font-weight="800" letter-spacing="-2.5" fill="#f8fafc">${escapeXml(tempText)}</text>
+    <text x="${condX}" y="168" font-size="25" font-weight="700" fill="#f8fafc">${escapeXml(entry.condition)}</text>
+    <text x="58" y="200" font-size="14.5" fill="#cbd5e1">${escapeXml(info.caption)}</text>
+
+    <!-- Ikon Cuaca -->
+    <g transform="translate(728, 112) scale(1.45)">
+      ${getWeatherIconInner(info.kind)}
+    </g>
+
+    <!-- 4 Kotak Metrik -->
+    ${metricMarkup}
+  </g>
+</svg>`;
 }
 
 function buildTrendSvg(records, stampLabel) {
@@ -246,17 +388,14 @@ function buildTrendSvg(records, stampLabel) {
   </defs>
 
   <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
-    <!-- Background bergaya Today Card -->
     <rect x="0.75" y="0.75" width="878.5" height="338.5" rx="20" fill="url(#cardBg)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
     <rect x="0.75" y="0.75" width="878.5" height="338.5" rx="20" fill="url(#ambientGlow)" />
 
-    <!-- Header -->
     <text x="32" y="34" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="${t.accent}">JURNAL IKLIM PURWOKERTO • AUTO-ARCHIVE</text>
     <text x="848" y="34" text-anchor="end" font-size="11.5" fill="#94a3b8">${escapeXml(stampLabel)}</text>
     <text x="32" y="62" font-size="22" font-weight="700" fill="#f8fafc">Rata-Rata Suhu per Sesi</text>
     <text x="32" y="83" font-size="12.5" fill="#94a3b8">${records.length} catatan sesi tersimpan dalam ${dayCount} hari</text>
 
-    <!-- Gridlines & Y-Axis -->
     <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
       <line x1="68" y1="${yTop}" x2="496" y2="${yTop}" />
       <line x1="68" y1="${(yTop + plotH / 2).toFixed(1)}" x2="496" y2="${(yTop + plotH / 2).toFixed(1)}" stroke-dasharray="3 4" />
@@ -268,10 +407,8 @@ function buildTrendSvg(records, stampLabel) {
       <text x="58" y="${yBottom + 4}">${minVal}°</text>
     </g>
 
-    <!-- Bars -->
     ${barMarkup}
 
-    <!-- Panel Kaca Rekor -->
     <rect x="520" y="108" width="328" height="176" rx="16" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.11)" stroke-width="1" />
     <text x="540" y="135" font-size="13" font-weight="700" fill="#f1f5f9">Rekor Selama Pencatatan</text>
 
@@ -294,7 +431,6 @@ function buildTrendSvg(records, stampLabel) {
       <rect x="${540 + cerahW + berawanW}" y="264" width="${hujanW}" height="6" fill="#38bdf8" />
     </g>
 
-    <!-- Footer SVG -->
     <line x1="32" y1="302" x2="848" y2="302" stroke="rgba(255,255,255,0.08)" />
     <text x="32" y="322" font-size="11" fill="#94a3b8">Web: cuaca realtime di browser  •  Arsip 3× sehari (07:17, 12:17, 16:17 WIB)  •  Selisih siang–pagi: ${escapeXml(deltaText)}</text>
   </g>
@@ -354,6 +490,7 @@ async function main() {
   writeFileSync(join("data", "latest.json"), JSON.stringify({ updated_at: stampLabel, ...entry }, null, 2) + "\n", "utf8");
   writeFileSync(historyPath, JSON.stringify(history, null, 2) + "\n", "utf8");
   writeFileSync(join("data", "history.csv"), toCsv(history), "utf8");
+  writeFileSync(join("assets", "today-card.svg"), buildTodayCardSvg(entry, stampLabel, cur.is_day), "utf8");
   writeFileSync(join("assets", "trend-chart.svg"), buildTrendSvg(history, stampLabel), "utf8");
 
   console.log(`Updated Purwokerto Sky Mood (${stampLabel}) — ${history.length} total sesi.`);

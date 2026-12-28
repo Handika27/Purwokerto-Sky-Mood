@@ -1,37 +1,38 @@
 # Purwokerto Sky Mood
 
-Mini web cuaca visual untuk Purwokerto yang suasana warna, ikon SVG, prakiraan 7 hari, dan arsip hariannya diperbarui otomatis setiap pagi via **GitHub Actions** & **Open-Meteo**.
+Aplikasi cuaca visual **Purwokerto** dengan dua peran terpisah agar tidak tumpang tindih:
 
-**Live Website:** https://handika27.github.io/purwokerto-sky-mood/
+- **Website (Realtime di Browser):** Mengambil cuaca terkini & prakiraan 7 hari langsung dari **Open-Meteo** setiap kali dibuka (dengan `data/latest.json` hanya sebagai cadangan offline).
+- **GitHub Actions (Auto-Archive 3× Sehari):** Berjalan otomatis setiap **Pagi (`07:17 WIB`), Siang (`12:17 WIB`), dan Sore (`16:17 WIB`)** untuk mencatat jurnal sesi historis, menghitung rata-rata & rekor suhu, serta menggambar ulang grafik tren SVG.
 
-## Cuaca Hari Ini
+**Live Website:** https://handika27.github.io/Purwokerto-Sky-Mood/
+![Banner Cuaca Purwokerto Sky Mood](./assets/today-card.svg)
+
+## Jurnal & Statistik Iklim
 
 <!-- SKYMOOD:START -->
-![Suasana Langit Purwokerto](./assets/today-card.svg)
 
-| Terakhir Diperbarui | Kondisi | Suhu | Min / Maks | Kelembapan | Peluang Hujan |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| 2026-12-28 20:41 WIB | Berawan | 25.8°C | 23.4°C / 30.7°C | 88% | 93% |
+![Jurnal & Statistik Iklim Purwokerto](./assets/trend-chart.svg)
+
+| Terakhir Dicatat   | Total Sesi | Hari Terekam | Rata² Pagi | Rata² Siang | Rata² Sore | Dominasi |
+| :----------------- | :--------: | :----------: | :--------: | :---------: | :--------: | :------: |
+| 2026-12-28 (Malam) |     1      |      1       |     —      |      —      |     —      | Berawan  |
+
 <!-- SKYMOOD:END -->
 
-## Dataset Harian
-* `data/latest.json` — snapshot kondisi saat ini & prakiraan 7 hari.
-* `data/history.json` & `data/history.csv` — arsip harian yang terus bertambah (maks. 365 hari).
-* `assets/today-card.svg` — kartu visual cuaca otomatis.
+## Dataset & Aset Otomatis
+
+- `data/sessions.json` & `data/sessions.csv` — jurnal historis per sesi (`pagi`, `siang`, `sore`, `malam`; maks. 1.095 catatan).
+- `data/stats.json` — analitik otomatis (rata-rata per sesi, rekor suhu tertinggi/terendah, kelembapan tertinggi, distribusi kondisi cuaca).
+- `data/history.json` & `data/history.csv` — ringkasan harian (1 baris per hari; maks. 365 hari).
+- `data/latest.json` — cache cadangan jika API di browser sedang gangguan.
+- `assets/trend-chart.svg` — grafik tren & rekor iklim otomatis untuk `README.md` dan website.
 
 ## Cara Menjalankan Lokal (VS Code)
-1. Buka terminal di folder proyek, lalu ambil data cuaca pertama:
+
+1. Jalankan sekali untuk membentuk dataset sesi, statistik, dan grafik SVG:
    ```bash
    npm run update
    ```
-   *(Tidak perlu `npm install` karena skrip 100% memakai API bawaan Node.js 18+.)*
-2. Buka `index.html` memakai ekstensi **Live Server** (atau server lokal lain) agar `fetch()` bisa membaca folder `data/`.
-
-## Checklist Setup GitHub
-1. Buat repositori publik baru bernama `purwokerto-sky-mood`, lalu push seluruh isi folder ini ke branch `main`.
-2. **Settings → Actions → General → Workflow permissions** → pilih **Read and write permissions** → **Save**.
-3. **Settings → Secrets and variables → Actions** → tambahkan:
-   * `COMMIT_NAME` = `handika27`
-   * `COMMIT_EMAIL` = email terverifikasi akun GitHub (atau email *noreply* dari **Settings → Emails**).
-4. **Settings → Pages** → **Source**: `Deploy from a branch`, **Branch**: `main`, folder `/ (root)` → **Save**.
-5. Buka tab **Actions → Daily Sky Mood Update → Run workflow** untuk pengujian pertama.
+   _(Tidak perlu `npm install`, murni memakai API bawaan Node.js 18+.)_
+2. Buka `index.html` dengan ekstensi **Live Server** untuk mencoba mode cuaca realtime dan analitik arsipnya.
