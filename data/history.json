@@ -43,5 +43,20 @@
     "weather_code": 3,
     "condition": "Berawan",
     "mood": "malam"
+  },
+  {
+    "date": "2026-12-30",
+    "timestamp": "2026-12-30T00:23:00+07:00",
+    "session": "Malam",
+    "temperature_c": 25.5,
+    "apparent_temperature_c": 31,
+    "humidity_pct": 92,
+    "wind_kmh": 4,
+    "precip_prob_pct": 89,
+    "temp_min_c": 25,
+    "temp_max_c": 29,
+    "weather_code": 3,
+    "condition": "Berawan",
+    "mood": "malam"
   }
 ]
