@@ -23,9 +23,9 @@
     <rect x="0.75" y="0.75" width="878.5" height="338.5" rx="20" fill="url(#ambientGlow)" />
 
     <text x="32" y="34" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#7dd3fc">JURNAL IKLIM PURWOKERTO • AUTO-ARCHIVE</text>
-    <text x="848" y="34" text-anchor="end" font-size="11.5" fill="#94a3b8">2026-12-30 00:23 WIB</text>
+    <text x="848" y="34" text-anchor="end" font-size="11.5" fill="#94a3b8">2026-12-30 13:19 WIB</text>
     <text x="32" y="62" font-size="22" font-weight="700" fill="#f8fafc">Rata-Rata Suhu per Sesi</text>
-    <text x="32" y="83" font-size="12.5" fill="#94a3b8">4 catatan sesi tersimpan dalam 3 hari</text>
+    <text x="32" y="83" font-size="12.5" fill="#94a3b8">5 catatan sesi tersimpan dalam 3 hari</text>
 
     <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
       <line x1="68" y1="122" x2="496" y2="122" />
@@ -47,11 +47,11 @@
         <text x="121.5" y="284" text-anchor="middle" font-size="10.5" fill="#94a3b8">0 sesi</text>
       
         
-          <rect x="201.5" y="159.9" width="54" height="86.1" rx="9" fill="url(#barGrad)" />
-          <text x="228.5" y="150.9" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">30.5°</text>
+          <rect x="201.5" y="170.9" width="54" height="75.1" rx="9" fill="url(#barGrad)" />
+          <text x="228.5" y="161.9" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">28.9°</text>
         
         <text x="228.5" y="268" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f1f5f9">Siang</text>
-        <text x="228.5" y="284" text-anchor="middle" font-size="10.5" fill="#94a3b8">1 sesi</text>
+        <text x="228.5" y="284" text-anchor="middle" font-size="10.5" fill="#94a3b8">2 sesi</text>
       
         
           <rect x="308.5" y="220.0" width="54" height="26" rx="8"
@@ -82,12 +82,12 @@
     <text x="540" y="228" font-size="12" fill="#94a3b8">Paling lembap</text>
     <text x="828" y="228" text-anchor="end" font-size="12.5" font-weight="700" fill="#f8fafc">92% (12-30)</text>
 
-    <text x="540" y="254" font-size="10" fill="#cbd5e1">Proporsi Kondisi (0% Cerah • 75% Berawan • 25% Hujan)</text>
+    <text x="540" y="254" font-size="10" fill="#cbd5e1">Proporsi Kondisi (0% Cerah • 80% Berawan • 20% Hujan)</text>
     <rect x="540" y="264" width="288" height="6" rx="3" fill="rgba(255,255,255,0.10)" />
     <g clip-path="url(#propClip)">
       <rect x="540" y="264" width="0" height="6" fill="#fbbf24" />
-      <rect x="540" y="264" width="216" height="6" fill="#64748b" />
-      <rect x="756" y="264" width="72" height="6" fill="#38bdf8" />
+      <rect x="540" y="264" width="230" height="6" fill="#64748b" />
+      <rect x="770" y="264" width="58" height="6" fill="#38bdf8" />
     </g>
 
     <line x1="32" y1="302" x2="848" y2="302" stroke="rgba(255,255,255,0.08)" />
