@@ -103,5 +103,20 @@
     "weather_code": 53,
     "condition": "Gerimis",
     "mood": "hujan"
+  },
+  {
+    "date": "2027-01-01",
+    "timestamp": "2027-01-01T00:18:00+07:00",
+    "session": "Malam",
+    "temperature_c": 25.1,
+    "apparent_temperature_c": 30.9,
+    "humidity_pct": 96,
+    "wind_kmh": 3,
+    "precip_prob_pct": 82,
+    "temp_min_c": 25,
+    "temp_max_c": 30,
+    "weather_code": 53,
+    "condition": "Gerimis",
+    "mood": "hujan"
   }
 ]
