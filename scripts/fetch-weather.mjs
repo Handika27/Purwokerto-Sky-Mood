@@ -455,3 +455,47 @@ async function main() {
   const dateStr = `${wib.year}-${wib.month}-${wib.day}`;
   const stampLabel = `${dateStr} ${wib.hour}:${wib.minute} WIB`;
   const session = resolveSession(Number(wib.hour));
+  const cur = data.current;
+  const daily = data.daily;
+  const info = mapWeather(cur.weather_code, cur.is_day);
+
+  const entry = {
+    date: dateStr,
+    timestamp: `${dateStr}T${wib.hour}:${wib.minute}:00+07:00`,
+    session,
+    temperature_c: Number(cur.temperature_2m),
+    apparent_temperature_c: Number(cur.apparent_temperature),
+    humidity_pct: Math.round(Number(cur.relative_humidity_2m)),
+    wind_kmh: Math.round(Number(cur.wind_speed_10m)),
+    precip_prob_pct: Math.round(Number(daily.precipitation_probability_max?.[0] ?? 0)),
+    temp_min_c: Math.round(Number(daily.temperature_2m_min?.[0] ?? cur.temperature_2m)),
+    temp_max_c: Math.round(Number(daily.temperature_2m_max?.[0] ?? cur.temperature_2m)),
+    weather_code: Number(cur.weather_code),
+    condition: info.condition,
+    mood: info.mood,
+  };
+
+  mkdirSync("data", { recursive: true });
+  mkdirSync("assets", { recursive: true });
+
+  const historyPath = join("data", "history.json");
+  const history = loadHistory(historyPath);
+  const idx = history.findIndex((r) => r.date === entry.date && r.session === entry.session);
+  if (idx >= 0) history[idx] = entry;
+  else history.push(entry);
+
+  history.sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)));
+
+  writeFileSync(join("data", "latest.json"), JSON.stringify({ updated_at: stampLabel, ...entry }, null, 2) + "\n", "utf8");
+  writeFileSync(historyPath, JSON.stringify(history, null, 2) + "\n", "utf8");
+  writeFileSync(join("data", "history.csv"), toCsv(history), "utf8");
+  writeFileSync(join("assets", "today-card.svg"), buildTodayCardSvg(entry, stampLabel, cur.is_day), "utf8");
+  writeFileSync(join("assets", "trend-chart.svg"), buildTrendSvg(history, stampLabel), "utf8");
+
+  console.log(`Updated Purwokerto Sky Mood (${stampLabel}) — ${history.length} total sesi.`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
