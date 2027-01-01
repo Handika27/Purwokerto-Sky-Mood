@@ -136,17 +136,17 @@
   },
   {
     "date": "2027-01-02",
-    "timestamp": "2027-01-02T00:34:00+07:00",
+    "timestamp": "2027-01-02T02:44:00+07:00",
     "session": "Malam",
-    "temperature_c": 26,
-    "apparent_temperature_c": 30.5,
-    "humidity_pct": 80,
-    "wind_kmh": 5,
+    "temperature_c": 25.8,
+    "apparent_temperature_c": 29.9,
+    "humidity_pct": 76,
+    "wind_kmh": 3,
     "precip_prob_pct": 59,
     "temp_min_c": 25,
     "temp_max_c": 32,
-    "weather_code": 3,
-    "condition": "Berawan",
+    "weather_code": 2,
+    "condition": "Cerah Berawan",
     "mood": "malam"
   }
 ]
