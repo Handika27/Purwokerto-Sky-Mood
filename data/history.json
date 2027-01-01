@@ -148,5 +148,20 @@
     "weather_code": 2,
     "condition": "Cerah Berawan",
     "mood": "malam"
+  },
+  {
+    "date": "2027-01-02",
+    "timestamp": "2027-01-02T04:15:00+07:00",
+    "session": "Pagi",
+    "temperature_c": 25.6,
+    "apparent_temperature_c": 29.6,
+    "humidity_pct": 75,
+    "wind_kmh": 2,
+    "precip_prob_pct": 59,
+    "temp_min_c": 25,
+    "temp_max_c": 32,
+    "weather_code": 3,
+    "condition": "Berawan",
+    "mood": "malam"
   }
 ]
