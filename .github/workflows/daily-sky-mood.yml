@@ -2,13 +2,23 @@ name: Daily Sky Mood Archive
 
 on:
   schedule:
-    # Jadwal UTC (WIB = UTC+7), menit ganjil menghindari antrean :00/:30:
-    # 00:17 UTC = 07:17 WIB (Sesi Pagi)
-    # 05:17 UTC = 12:17 WIB (Sesi Siang)
-    # 09:17 UTC = 16:17 WIB (Sesi Sore)
-    - cron: '17 0 * * *'
+    # 8 slot/hari (WIB = UTC+7), menit ganjil di luar jam sibuk :00/:30
+    # 01:13 UTC = 08:13 WIB (Pagi)
+    # 02:07 UTC = 09:07 WIB (Pagi)
+    # 04:17 UTC = 11:17 WIB (Siang)
+    # 05:17 UTC = 12:17 WIB (Siang)
+    # 08:17 UTC = 15:17 WIB (Sore)
+    # 09:17 UTC = 16:17 WIB (Sore)
+    # 12:07 UTC = 19:07 WIB (Malam)
+    # 14:07 UTC = 21:07 WIB (Malam)
+    - cron: '13 1 * * *'
+    - cron: '7 2 * * *'
+    - cron: '17 4 * * *'
     - cron: '17 5 * * *'
+    - cron: '17 8 * * *'
     - cron: '17 9 * * *'
+    - cron: '7 12 * * *'
+    - cron: '7 14 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -24,33 +34,63 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # wajib agar bisa menghitung jumlah commit hari ini
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Log session archive, compute stats & rebuild SVG chart
+      - name: Fetch cuaca, update arsip & rebuild SVG
         id: archive
         run: node scripts/fetch-weather.mjs
 
-      - name: Commit and push updated archive & analytics
+      - name: Commit utama arsip cuaca + catch-up minimal 5 commit/hari
         env:
           COMMIT_NAME: ${{ secrets.COMMIT_NAME }}
           COMMIT_EMAIL: ${{ secrets.COMMIT_EMAIL }}
-          COMMIT_MSG: ${{ steps.archive.outputs.summary }}
         run: |
-          if [ -n "$(git status --porcelain -- data/ assets/ README.md)" ]; then
-            if [ -n "$COMMIT_EMAIL" ]; then
-              git config user.name "${COMMIT_NAME:-Handika27}"
-              git config user.email "$COMMIT_EMAIL"
-            else
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            fi
-            git add data/ assets/ README.md
-            git commit -m "${COMMIT_MSG:-archive: update climate journal & stats}"
-            git push
+          TODAY=$(TZ=Asia/Jakarta date '+%Y-%m-%d')
+          NOW_WIB=$(TZ=Asia/Jakarta date '+%Y-%m-%d %H:%M WIB')
+          HOUR_WIB=$((10#$(TZ=Asia/Jakarta date '+%H')))
+
+          if [ "$HOUR_WIB" -ge 4 ] && [ "$HOUR_WIB" -le 10 ]; then
+            PHASE="Pagi"
+          elif [ "$HOUR_WIB" -ge 11 ] && [ "$HOUR_WIB" -le 14 ]; then
+            PHASE="Siang"
+          elif [ "$HOUR_WIB" -ge 15 ] && [ "$HOUR_WIB" -le 18 ]; then
+            PHASE="Sore"
           else
-            echo "Tidak ada perubahan arsip."
+            PHASE="Malam"
           fi
+
+          git config user.name "${COMMIT_NAME:-Handika27}"
+          git config user.email "${COMMIT_EMAIL:-handikaptm@gmail.com}"
+
+          # 1. Commit data cuaca & SVG terbaru jika ada perubahan
+          if [ -n "$(git status --porcelain -- data/ assets/ README.md)" ]; then
+            git add data/ assets/ README.md
+            git commit -m "archive($TODAY $PHASE): update cuaca & grafik Purwokerto"
+            git pull --rebase --autostash || true
+            git push || (git pull --rebase && git push)
+          fi
+
+          # 2. Target minimal 5 commit sukses per hari (catch-up)
+          TARGET=5
+          COUNT=$(git log --oneline --since="$TODAY 00:00:00 +0700" | wc -l)
+          echo "Commit hari ini ($TODAY): $COUNT / $TARGET"
+
+          if [ ! -f data/streak-log.md ]; then
+            printf '# Purwokerto Sky Mood — Daily Heartbeat Log\n\n' > data/streak-log.md
+          fi
+
+          while [ "$COUNT" -lt "$TARGET" ]; do
+            NEXT=$((COUNT + 1))
+            echo "- $NOW_WIB [$PHASE] — archive check #$NEXT/$TARGET" >> data/streak-log.md
+            git add data/streak-log.md
+            git commit -m "archive($TODAY $PHASE): heartbeat #$NEXT"
+            git pull --rebase --autostash || true
+            git push || (git pull --rebase && git push)
+            COUNT=$((COUNT + 1))
+          done
