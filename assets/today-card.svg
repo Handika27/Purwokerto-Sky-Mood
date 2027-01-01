@@ -6,12 +6,12 @@
       <stop offset="100%" stop-color="#070b12" />
     </linearGradient>
     <linearGradient id="innerBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0e1929" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#09111c" stop-opacity="0.88" />
+      <stop offset="0%" stop-color="#121d2d" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#0c1320" stop-opacity="0.88" />
     </linearGradient>
     <radialGradient id="todayGlow" cx="82%" cy="22%" r="55%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.20" />
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
     </radialGradient>
   </defs>
 
@@ -27,24 +27,20 @@
     <rect x="568" y="36" width="76" height="28" rx="14" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.36)" stroke-width="1" />
     <circle cx="586" cy="50" r="3.8" fill="#34d399" />
     <text x="598" y="54" font-size="11" font-weight="700" letter-spacing="0.6" fill="#6ee7b7">LIVE</text>
-    <text x="850" y="54" text-anchor="end" font-size="12" fill="#94a3b8">Update 2027-01-01 00:18 WIB</text>
+    <text x="850" y="54" text-anchor="end" font-size="12" fill="#94a3b8">Update 2027-01-01 10:28 WIB</text>
 
     <!-- Inner Glass Card -->
     <rect x="28" y="88" width="824" height="224" rx="20" fill="url(#innerBg)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
     <rect x="28" y="88" width="824" height="224" rx="20" fill="url(#todayGlow)" />
 
     <!-- Suhu & Kondisi -->
-    <text x="58" y="168" font-size="68" font-weight="800" letter-spacing="-2.5" fill="#f8fafc">25°</text>
-    <text x="182" y="168" font-size="25" font-weight="700" fill="#f8fafc">Gerimis</text>
-    <text x="58" y="200" font-size="14.5" fill="#cbd5e1">Rintik hujan membasahi sudut-sudut Purwokerto.</text>
+    <text x="58" y="168" font-size="68" font-weight="800" letter-spacing="-2.5" fill="#f8fafc">30°</text>
+    <text x="182" y="168" font-size="25" font-weight="700" fill="#f8fafc">Berawan</text>
+    <text x="58" y="200" font-size="14.5" fill="#cbd5e1">Awan lembut menaungi langit Purwokerto hari ini.</text>
 
     <!-- Ikon Cuaca -->
     <g transform="translate(728, 112) scale(1.45)">
-      
-        <path d="M18 39h27a9.5 9.5 0 0 0 1.3-18.9A12.5 12.5 0 0 0 22.5 18a9 9 0 0 0-4.5 21Z" fill="#cbd5e1" />
-        <g stroke="#38bdf8" stroke-width="3" stroke-linecap="round">
-          <line x1="23" y1="44" x2="20" y2="53" /><line x1="33" y1="44" x2="30" y2="53" /><line x1="43" y1="44" x2="40" y2="53" />
-        </g>
+      <path d="M18 44h28a10 10 0 0 0 1.4-19.9A13 13 0 0 0 22.6 22a9.5 9.5 0 0 0-4.6 22Z" fill="#e2e8f0" />
     </g>
 
     <!-- 4 Kotak Metrik -->
@@ -52,22 +48,22 @@
         <rect x="58.0" y="226" width="180.5" height="64" rx="14"
               fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
         <text x="76.0" y="248" font-size="11.5" fill="#94a3b8">Terasa</text>
-        <text x="76.0" y="273" font-size="17.5" font-weight="700" fill="#f8fafc">31°C</text>
+        <text x="76.0" y="273" font-size="17.5" font-weight="700" fill="#f8fafc">36°C</text>
       
         <rect x="252.5" y="226" width="180.5" height="64" rx="14"
               fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
         <text x="270.5" y="248" font-size="11.5" fill="#94a3b8">Kelembapan</text>
-        <text x="270.5" y="273" font-size="17.5" font-weight="700" fill="#f8fafc">96%</text>
+        <text x="270.5" y="273" font-size="17.5" font-weight="700" fill="#f8fafc">70%</text>
       
         <rect x="447.0" y="226" width="180.5" height="64" rx="14"
               fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
         <text x="465.0" y="248" font-size="11.5" fill="#94a3b8">Angin</text>
-        <text x="465.0" y="273" font-size="17.5" font-weight="700" fill="#f8fafc">3 km/j</text>
+        <text x="465.0" y="273" font-size="17.5" font-weight="700" fill="#f8fafc">1 km/j</text>
       
         <rect x="641.5" y="226" width="180.5" height="64" rx="14"
               fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
         <text x="659.5" y="248" font-size="11.5" fill="#94a3b8">Peluang Hujan</text>
-        <text x="659.5" y="273" font-size="17.5" font-weight="700" fill="#f8fafc">82%</text>
+        <text x="659.5" y="273" font-size="17.5" font-weight="700" fill="#f8fafc">91%</text>
       
   </g>
 </svg>

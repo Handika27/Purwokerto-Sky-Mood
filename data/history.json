@@ -118,5 +118,20 @@
     "weather_code": 53,
     "condition": "Gerimis",
     "mood": "hujan"
+  },
+  {
+    "date": "2027-01-01",
+    "timestamp": "2027-01-01T10:28:00+07:00",
+    "session": "Pagi",
+    "temperature_c": 29.6,
+    "apparent_temperature_c": 36.2,
+    "humidity_pct": 70,
+    "wind_kmh": 1,
+    "precip_prob_pct": 91,
+    "temp_min_c": 25,
+    "temp_max_c": 32,
+    "weather_code": 3,
+    "condition": "Berawan",
+    "mood": "berawan"
   }
 ]
