@@ -23,7 +23,7 @@
     <rect x="0.75" y="0.75" width="878.5" height="338.5" rx="20" fill="url(#ambientGlow)" />
 
     <text x="32" y="34" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#7dd3fc">JURNAL IKLIM PURWOKERTO • AUTO-ARCHIVE</text>
-    <text x="848" y="34" text-anchor="end" font-size="11.5" fill="#94a3b8">2027-01-01 20:40 WIB</text>
+    <text x="848" y="34" text-anchor="end" font-size="11.5" fill="#94a3b8">2027-01-01 23:44 WIB</text>
     <text x="32" y="62" font-size="22" font-weight="700" fill="#f8fafc">Rata-Rata Suhu per Sesi</text>
     <text x="32" y="83" font-size="12.5" fill="#94a3b8">9 catatan sesi tersimpan dalam 5 hari</text>
 
@@ -61,8 +61,8 @@
         <text x="335.5" y="284" text-anchor="middle" font-size="10.5" fill="#94a3b8">0 sesi</text>
       
         
-          <rect x="415.5" y="189.6" width="54" height="56.4" rx="9" fill="url(#barGrad)" />
-          <text x="442.5" y="180.6" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">26.2°</text>
+          <rect x="415.5" y="189.8" width="54" height="56.2" rx="9" fill="url(#barGrad)" />
+          <text x="442.5" y="180.8" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">26.2°</text>
         
         <text x="442.5" y="268" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f1f5f9">Malam</text>
         <text x="442.5" y="284" text-anchor="middle" font-size="10.5" fill="#94a3b8">5 sesi</text>
