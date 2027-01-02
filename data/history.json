@@ -193,5 +193,20 @@
     "weather_code": 1,
     "condition": "Cerah Malam",
     "mood": "malam"
+  },
+  {
+    "date": "2027-01-03",
+    "timestamp": "2027-01-03T01:15:00+07:00",
+    "session": "Malam",
+    "temperature_c": 26.1,
+    "apparent_temperature_c": 31.5,
+    "humidity_pct": 85,
+    "wind_kmh": 2,
+    "precip_prob_pct": 92,
+    "temp_min_c": 25,
+    "temp_max_c": 31,
+    "weather_code": 2,
+    "condition": "Cerah Berawan",
+    "mood": "malam"
   }
 ]
