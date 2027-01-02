@@ -178,5 +178,20 @@
     "weather_code": 0,
     "condition": "Cerah",
     "mood": "cerah"
+  },
+  {
+    "date": "2027-01-02",
+    "timestamp": "2027-01-02T15:59:00+07:00",
+    "session": "Sore",
+    "temperature_c": 30.5,
+    "apparent_temperature_c": 35.7,
+    "humidity_pct": 69,
+    "wind_kmh": 6,
+    "precip_prob_pct": 57,
+    "temp_min_c": 26,
+    "temp_max_c": 32,
+    "weather_code": 1,
+    "condition": "Cerah",
+    "mood": "cerah"
   }
 ]
