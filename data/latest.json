@@ -1,16 +1,16 @@
 {
-  "updated_at": "2027-01-02 04:15 WIB",
+  "updated_at": "2027-01-02 14:40 WIB",
   "date": "2027-01-02",
-  "timestamp": "2027-01-02T04:15:00+07:00",
-  "session": "Pagi",
-  "temperature_c": 25.6,
-  "apparent_temperature_c": 29.6,
-  "humidity_pct": 75,
-  "wind_kmh": 2,
-  "precip_prob_pct": 59,
-  "temp_min_c": 25,
+  "timestamp": "2027-01-02T14:40:00+07:00",
+  "session": "Siang",
+  "temperature_c": 31,
+  "apparent_temperature_c": 35.3,
+  "humidity_pct": 62,
+  "wind_kmh": 9,
+  "precip_prob_pct": 57,
+  "temp_min_c": 26,
   "temp_max_c": 32,
-  "weather_code": 3,
-  "condition": "Berawan",
-  "mood": "malam"
+  "weather_code": 0,
+  "condition": "Cerah",
+  "mood": "cerah"
 }
