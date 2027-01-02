@@ -1,16 +1,16 @@
 {
-  "updated_at": "2027-01-02 15:59 WIB",
+  "updated_at": "2027-01-02 18:35 WIB",
   "date": "2027-01-02",
-  "timestamp": "2027-01-02T15:59:00+07:00",
+  "timestamp": "2027-01-02T18:35:00+07:00",
   "session": "Sore",
-  "temperature_c": 30.5,
-  "apparent_temperature_c": 35.7,
-  "humidity_pct": 69,
-  "wind_kmh": 6,
-  "precip_prob_pct": 57,
+  "temperature_c": 27.6,
+  "apparent_temperature_c": 33.1,
+  "humidity_pct": 84,
+  "wind_kmh": 7,
+  "precip_prob_pct": 31,
   "temp_min_c": 26,
   "temp_max_c": 32,
-  "weather_code": 1,
-  "condition": "Cerah",
-  "mood": "cerah"
+  "weather_code": 3,
+  "condition": "Berawan",
+  "mood": "malam"
 }
